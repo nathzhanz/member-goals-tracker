@@ -70,7 +70,7 @@ see `data/sample/sample_config_flat.yaml`.
 
 - [Process flow](docs/process-flow.md): manual vs automated, event definitions
 - [Technical design](docs/technical-design.md): modules, data contracts, errors, how to extend
-- [UAT checklist](docs/uat-checklist.md): 10 scenarios to test the tool yourself
+- [UAT checklist](docs/uat-checklist.md): 13 scenarios to test the tool yourself
 - `docs/superpowers/`: the design and implementation plan this was built from
 
 ## Tests
