@@ -138,11 +138,11 @@ def test_unfilled_member_has_empty_fields(tmp_path):
     assert row["PGS Areas"] == "" and row["PGS Q3 Specific"] == ""
 
 
-def test_missing_label_adds_layout_warning_and_empty_field(tmp_path):
+def test_missing_label_adds_layout_warning_and_skips_field(tmp_path):
     p = make_book(tmp_path, [("Budi", {"drop_label": "For your leadership"})])
     row = load_aiesec_workbook(p, CFG)[0].iloc[0]
     assert "For your leadership" in row["layout_warnings"]
-    assert row["PGS Goals leadership"] == ""
+    assert row["PGS Goals leadership"] == NOT_APPLICABLE
 
 
 def test_file_without_team_prefix_uses_file_stem(tmp_path):

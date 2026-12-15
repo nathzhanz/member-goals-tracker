@@ -82,22 +82,23 @@ def _read_member(ws: Worksheet, due_months: list[str]) -> tuple[dict[str, str], 
     for name, text, column, below, offset in TEXT_FIELDS:
         column = left if column == LEFT else right
         row = _locate(ws, column, text, warnings)
-        cells = []
-        if row is not None:
-            c = col_index(column) + offset
-            cells = [_text(ws, row + i, c) for i in range(1, below + 1)]
+        if row is None:
+            out[name] = NOT_APPLICABLE  # unreadable layout: skip the check, keep the warning
+            continue
+        c = col_index(column) + offset
+        cells = [_text(ws, row + i, c) for i in range(1, below + 1)]
         out[name] = " | ".join(x for x in cells if x)
 
     for name, text, column in GOAL_FIELDS:
         column = left if column == LEFT else right
         row = _locate(ws, column, text, warnings)
-        out[name] = _text(ws, row + 1, col_index(column)) if row is not None else ""
+        out[name] = _text(ws, row + 1, col_index(column)) if row is not None else NOT_APPLICABLE
 
     for quarter in QUARTERS:
         row = _locate(ws, left, f"{quarter} AIESEC Goals", warnings)
         for i, item in enumerate(SMART, start=1):
             out[f"PGS {quarter} {item}"] = (
-                _text(ws, row + i, col_index(left) + 2) if row is not None else ""
+                _text(ws, row + i, col_index(left) + 2) if row is not None else NOT_APPLICABLE
             )
 
     for month in due_months:
