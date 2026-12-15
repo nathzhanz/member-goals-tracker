@@ -12,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 from openpyxl import load_workbook
 from openpyxl.utils import column_index_from_string as col_index
+from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
 from .config import Config
@@ -36,6 +37,25 @@ GOAL_FIELDS = [
 QUARTERS = ["Q3", "Q4"]
 
 
+def _shifted(column: str, shift: int) -> str:
+    return get_column_letter(col_index(column) + shift)
+
+
+def _detect_shift(ws: Worksheet) -> int:
+    """Some sheets are inserted one column to the right; find the shift from the Q3 label."""
+    for shift in (0, 1, -1, 2, -2):
+        if _find_label(ws, _shifted(LEFT, shift), "Q3 AIESEC Goals"):
+            return shift
+    return 0
+
+
+def _member_name(ws: Worksheet) -> str:
+    name = _text(ws, 3, col_index("D"))
+    if name.endswith(":"):  # label "Name:" sits in D3, the name is in the next cell
+        name = _text(ws, 3, col_index("E"))
+    return name
+
+
 def _find_label(ws: Worksheet, column: str, text: str) -> list[int]:
     return [r for r in SEARCH_ROWS if str(ws[f"{column}{r}"].value or "").strip() == text]
 
@@ -56,8 +76,11 @@ def _locate(ws: Worksheet, column: str, text: str, warnings: list[str]) -> int |
 def _read_member(ws: Worksheet, due_months: list[str]) -> tuple[dict[str, str], list[str]]:
     warnings: list[str] = []
     out: dict[str, str] = {}
+    shift = _detect_shift(ws)
+    left, right = _shifted(LEFT, shift), _shifted(RIGHT, shift)
 
     for name, text, column, below, offset in TEXT_FIELDS:
+        column = left if column == LEFT else right
         row = _locate(ws, column, text, warnings)
         cells = []
         if row is not None:
@@ -66,18 +89,19 @@ def _read_member(ws: Worksheet, due_months: list[str]) -> tuple[dict[str, str], 
         out[name] = " | ".join(x for x in cells if x)
 
     for name, text, column in GOAL_FIELDS:
+        column = left if column == LEFT else right
         row = _locate(ws, column, text, warnings)
         out[name] = _text(ws, row + 1, col_index(column)) if row is not None else ""
 
     for quarter in QUARTERS:
-        row = _locate(ws, LEFT, f"{quarter} AIESEC Goals", warnings)
+        row = _locate(ws, left, f"{quarter} AIESEC Goals", warnings)
         for i, item in enumerate(SMART, start=1):
             out[f"PGS {quarter} {item}"] = (
-                _text(ws, row + i, col_index(LEFT) + 2) if row is not None else ""
+                _text(ws, row + i, col_index(left) + 2) if row is not None else ""
             )
 
     for month in due_months:
-        done_col = col_index(MONTH_DONE_COLUMN[month])
+        done_col = col_index(MONTH_DONE_COLUMN[month]) + shift
         boxes = []
         r = FIRST_CHECKBOX_ROW
         while isinstance(ws.cell(r, done_col).value, bool):
@@ -110,7 +134,7 @@ def load_aiesec_workbook(path: str | Path, config: Config) -> tuple[pd.DataFrame
     for ws in wb.worksheets:
         if ws.title.startswith("+"):
             continue
-        name = str(ws["D3"].value or "").strip()
+        name = _member_name(ws)
         if not name or re.fullmatch(r"\[.*\]", name):
             continue
         fields, warnings = _read_member(ws, config.pdp_due_months)

@@ -1,6 +1,6 @@
 import pytest
 from openpyxl import Workbook
-from openpyxl.utils import column_index_from_string as ci
+from openpyxl.utils import column_index_from_string as ci, get_column_letter
 
 from pdp_pgs.aiesec import load_aiesec_workbook
 from pdp_pgs.config import Config
@@ -11,13 +11,32 @@ LEFT, RIGHT = "CY", "DD"
 DONE = {"Aug": "DQ", "Sep": "ED", "Oct": "EQ", "Nov": "FD"}
 
 
+CSHIFT = 0  # column shift applied by build_member (set per test via the cshift option)
+
+
 def put(ws, addr, value):
     ws[addr] = value
 
 
-def build_member(ws, name, shift=0, fill=True, drop_label=None, boxes=None):
-    """Fill one member sheet like the AIESEC template (2nd semester)."""
-    put(ws, "D3", name)
+def shift_addr(addr, cshift):
+    from openpyxl.utils.cell import coordinate_from_string
+    col, row = coordinate_from_string(addr)
+    return f"{get_column_letter(ci(col) + cshift)}{row}"
+
+
+def build_member(ws, name, shift=0, fill=True, drop_label=None, boxes=None, cshift=0):
+    """Fill one member sheet like the AIESEC template (2nd semester).
+
+    shift moves the PGS rows down; cshift moves the whole sheet right by that many columns.
+    """
+    def sput(addr, value):
+        ws[shift_addr(addr, cshift)] = value
+
+    if cshift:
+        ws["D3"] = "Name:"
+        ws["E3"] = name
+    else:
+        ws["D3"] = name
     v = (lambda s: s) if fill else (lambda s: None)
     labels = {
         (LEFT, 7 + shift): "What are areas you want to develop in AIESEC?",
@@ -30,22 +49,22 @@ def build_member(ws, name, shift=0, fill=True, drop_label=None, boxes=None):
     }
     for (col, row), text in labels.items():
         if text != drop_label:
-            put(ws, f"{col}{row}", text)
+            sput(f"{col}{row}", text)
     for i in range(1, 5):
-        put(ws, f"CZ{7 + shift + i}", v(f"area{i}"))
+        sput(f"CZ{7 + shift + i}", v(f"area{i}"))
     for i in range(1, 6):
-        put(ws, f"CZ{13 + shift + i}", v(f"exp{i}"))
-        put(ws, f"DE{13 + shift + i}", v(f"tl{i}"))
-    put(ws, f"CY{22 + shift}", v("lead goal"))
-    put(ws, f"DD{22 + shift}", v("personal goal"))
+        sput(f"CZ{13 + shift + i}", v(f"exp{i}"))
+        sput(f"DE{13 + shift + i}", v(f"tl{i}"))
+    sput(f"CY{22 + shift}", v("lead goal"))
+    sput(f"DD{22 + shift}", v("personal goal"))
     for start, q in ((29, "q3"), (36, "q4")):
         for i, item in enumerate(["Specific", "Measurable", "Achievable", "Relevant", "Time-bounded"], 1):
-            put(ws, f"{LEFT}{start + shift + i}", item)
-            put(ws, f"DA{start + shift + i}", v(f"{q} {item}"))
+            sput(f"{LEFT}{start + shift + i}", item)
+            sput(f"DA{start + shift + i}", v(f"{q} {item}"))
     boxes = boxes if boxes is not None else {m: [True, True] for m in DONE}
     for month, vals in boxes.items():
         for i, b in enumerate(vals):
-            ws[f"{DONE[month]}{7 + i}"] = b
+            sput(f"{DONE[month]}{7 + i}", b)
 
 
 def make_book(tmp_path, members, filename="[EWA] Personal Development Plan_.xlsx", **kw):
@@ -137,3 +156,13 @@ def test_unreadable_file_is_sheet_error(tmp_path):
     bad.write_text("not a workbook")
     with pytest.raises(SheetError):
         load_aiesec_workbook(bad, CFG)
+
+
+def test_sheet_inserted_one_column_to_the_right_is_still_read(tmp_path):
+    p = make_book(tmp_path, [("Budi", {"cshift": 1})])
+    row = load_aiesec_workbook(p, CFG)[0].iloc[0]
+    assert row["member"] == "Budi"
+    assert row["PGS Areas"].startswith("area1")
+    assert row["PGS Q4 Specific"] == "q4 Specific"
+    assert row["PDP Aug"] == "Done"
+    assert row["layout_warnings"] == ""
