@@ -1,4 +1,4 @@
-# PDP/PGS Checker
+# Member Goals Tracker (PDP/PGS Checker)
 
 A small automation I built for a process I run by hand as Director of HR at GDGoC: every
 semester, check each member's **PDP** (Personal Development Plan) and **PGS** (Personal Goals
