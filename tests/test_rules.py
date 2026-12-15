@@ -62,3 +62,10 @@ def test_layout_warnings_column_is_passed_through():
     d = df([["Budi", "EWA", "a", "b"]])
     d["layout_warnings"] = ["label X tidak ditemukan"]
     assert check_members(d, CFG).iloc[0].layout_warnings == "label X tidak ditemukan"
+
+
+def test_aiesec_source_uses_member_and_team_columns():
+    cfg = Config(deadline_text="d", source="aiesec")
+    d = pd.DataFrame({"team": ["EWA"], "member": ["Budi"], "PGS Areas": ["x"]})
+    r = check_members(d, cfg, check_columns=["PGS Areas"])
+    assert r.iloc[0].member == "Budi" and r.iloc[0].team == "EWA"

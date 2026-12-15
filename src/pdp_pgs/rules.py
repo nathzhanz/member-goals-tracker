@@ -29,17 +29,20 @@ def check_members(
     `check_columns` overrides config.check_columns (the AIESEC parser builds its own).
     """
     columns = check_columns if check_columns is not None else config.check_columns
-    required = [config.name_column] + ([config.team_column] if config.team_column else []) + columns
+    name_column, team_column = config.name_column, config.team_column
+    if config.source == "aiesec":  # the AIESEC parser always emits these two columns
+        name_column, team_column = "member", "team"
+    required = [name_column] + ([team_column] if team_column else []) + columns
     for col in required:
         if col not in df.columns:
             raise SheetError(f"Kolom '{col}' tidak ditemukan di sheet")
 
     rows = []
     for _, rec in df.iterrows():
-        member = str(rec[config.name_column]).strip()
+        member = str(rec[name_column]).strip()
         if not member:
             continue
-        team = str(rec[config.team_column]).strip() if config.team_column else default_team
+        team = str(rec[team_column]).strip() if team_column else default_team
         team = team or default_team
         applicable = [c for c in columns if str(rec[c]).strip() != NOT_APPLICABLE]
         missing = [c for c in applicable if not is_filled(rec[c], config.placeholders)]
