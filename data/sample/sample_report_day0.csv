@@ -1,0 +1,9 @@
+team,member,filled,total,status,missing_fields,layout_warnings
+DEMO,Aurora Demo,19,19,Complete,,
+DEMO,Bima Demo,14,19,Incomplete,PGS Q4 Specific; PGS Q4 Measurable; PGS Q4 Achievable; PGS Q4 Relevant; PGS Q4 Time-bounded,
+DEMO,Citra Demo,0,19,Missing,PGS Areas; PGS Expectation experience; PGS Expectation TL; PGS Goals leadership; PGS Goals personal; PGS Q3 Specific; PGS Q3 Measurable; PGS Q3 Achievable; PGS Q3 Relevant; PGS Q3 Time-bounded; PGS Q4 Specific; PGS Q4 Measurable; PGS Q4 Achievable; PGS Q4 Relevant; PGS Q4 Time-bounded; PDP Aug; PDP Sep; PDP Oct; PDP Nov,
+DEMO,Dimas Demo,18,19,Incomplete,PDP Nov,
+DEMO,Eka Demo,17,19,Incomplete,PGS Areas; PGS Expectation experience,
+DEMO,Fajar Demo,17,19,Incomplete,PGS Goals leadership; PGS Goals personal,
+DEMO,Gita Demo,19,19,Complete,,
+DEMO,Hana Demo,8,19,Incomplete,PGS Q3 Specific; PGS Q3 Measurable; PGS Q3 Achievable; PGS Q3 Relevant; PGS Q3 Time-bounded; PGS Q4 Specific; PGS Q4 Measurable; PGS Q4 Achievable; PGS Q4 Relevant; PGS Q4 Time-bounded; PDP Oct,

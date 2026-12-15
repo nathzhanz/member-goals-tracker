@@ -1,0 +1,6 @@
+# Mode flat: satu tabel .csv/.xlsx dengan satu baris per member.
+source: flat
+name_column: Nama
+team_column: Tim
+check_columns: ["PDP Q3", "PGS Q3", "PDP Q4", "PGS Q4"]
+deadline_text: "Jumat, 18 Desember 2026"

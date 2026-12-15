@@ -1,0 +1,59 @@
+case_id,activity,timestamp,team,member
+DEMO|Aurora Demo,Checked,2026-12-15 09:00:00,DEMO,Aurora Demo
+DEMO|Bima Demo,Checked,2026-12-15 09:00:00,DEMO,Bima Demo
+DEMO|Bima Demo,Flagged,2026-12-15 09:00:01,DEMO,Bima Demo
+DEMO|Bima Demo,Reminder drafted,2026-12-15 09:00:02,DEMO,Bima Demo
+DEMO|Citra Demo,Checked,2026-12-15 09:00:00,DEMO,Citra Demo
+DEMO|Citra Demo,Flagged,2026-12-15 09:00:01,DEMO,Citra Demo
+DEMO|Citra Demo,Reminder drafted,2026-12-15 09:00:02,DEMO,Citra Demo
+DEMO|Dimas Demo,Checked,2026-12-15 09:00:00,DEMO,Dimas Demo
+DEMO|Dimas Demo,Flagged,2026-12-15 09:00:01,DEMO,Dimas Demo
+DEMO|Dimas Demo,Reminder drafted,2026-12-15 09:00:02,DEMO,Dimas Demo
+DEMO|Eka Demo,Checked,2026-12-15 09:00:00,DEMO,Eka Demo
+DEMO|Eka Demo,Flagged,2026-12-15 09:00:01,DEMO,Eka Demo
+DEMO|Eka Demo,Reminder drafted,2026-12-15 09:00:02,DEMO,Eka Demo
+DEMO|Fajar Demo,Checked,2026-12-15 09:00:00,DEMO,Fajar Demo
+DEMO|Fajar Demo,Flagged,2026-12-15 09:00:01,DEMO,Fajar Demo
+DEMO|Fajar Demo,Reminder drafted,2026-12-15 09:00:02,DEMO,Fajar Demo
+DEMO|Gita Demo,Checked,2026-12-15 09:00:00,DEMO,Gita Demo
+DEMO|Hana Demo,Checked,2026-12-15 09:00:00,DEMO,Hana Demo
+DEMO|Hana Demo,Flagged,2026-12-15 09:00:01,DEMO,Hana Demo
+DEMO|Hana Demo,Reminder drafted,2026-12-15 09:00:02,DEMO,Hana Demo
+DEMO|Aurora Demo,Checked,2026-12-16 09:00:00,DEMO,Aurora Demo
+DEMO|Bima Demo,Checked,2026-12-16 09:00:00,DEMO,Bima Demo
+DEMO|Bima Demo,Reminder drafted,2026-12-16 09:00:01,DEMO,Bima Demo
+DEMO|Citra Demo,Checked,2026-12-16 09:00:00,DEMO,Citra Demo
+DEMO|Citra Demo,Reminder drafted,2026-12-16 09:00:01,DEMO,Citra Demo
+DEMO|Dimas Demo,Checked,2026-12-16 09:00:00,DEMO,Dimas Demo
+DEMO|Dimas Demo,Submitted,2026-12-16 09:00:01,DEMO,Dimas Demo
+DEMO|Eka Demo,Checked,2026-12-16 09:00:00,DEMO,Eka Demo
+DEMO|Eka Demo,Reminder drafted,2026-12-16 09:00:01,DEMO,Eka Demo
+DEMO|Fajar Demo,Checked,2026-12-16 09:00:00,DEMO,Fajar Demo
+DEMO|Fajar Demo,Reminder drafted,2026-12-16 09:00:01,DEMO,Fajar Demo
+DEMO|Gita Demo,Checked,2026-12-16 09:00:00,DEMO,Gita Demo
+DEMO|Hana Demo,Checked,2026-12-16 09:00:00,DEMO,Hana Demo
+DEMO|Hana Demo,Reminder drafted,2026-12-16 09:00:01,DEMO,Hana Demo
+DEMO|Aurora Demo,Checked,2026-12-17 09:00:00,DEMO,Aurora Demo
+DEMO|Bima Demo,Checked,2026-12-17 09:00:00,DEMO,Bima Demo
+DEMO|Bima Demo,Submitted,2026-12-17 09:00:01,DEMO,Bima Demo
+DEMO|Citra Demo,Checked,2026-12-17 09:00:00,DEMO,Citra Demo
+DEMO|Citra Demo,Reminder drafted,2026-12-17 09:00:01,DEMO,Citra Demo
+DEMO|Dimas Demo,Checked,2026-12-17 09:00:00,DEMO,Dimas Demo
+DEMO|Eka Demo,Checked,2026-12-17 09:00:00,DEMO,Eka Demo
+DEMO|Eka Demo,Reminder drafted,2026-12-17 09:00:01,DEMO,Eka Demo
+DEMO|Fajar Demo,Checked,2026-12-17 09:00:00,DEMO,Fajar Demo
+DEMO|Fajar Demo,Submitted,2026-12-17 09:00:01,DEMO,Fajar Demo
+DEMO|Gita Demo,Checked,2026-12-17 09:00:00,DEMO,Gita Demo
+DEMO|Hana Demo,Checked,2026-12-17 09:00:00,DEMO,Hana Demo
+DEMO|Hana Demo,Reminder drafted,2026-12-17 09:00:01,DEMO,Hana Demo
+DEMO|Aurora Demo,Checked,2026-12-18 09:00:00,DEMO,Aurora Demo
+DEMO|Bima Demo,Checked,2026-12-18 09:00:00,DEMO,Bima Demo
+DEMO|Citra Demo,Checked,2026-12-18 09:00:00,DEMO,Citra Demo
+DEMO|Citra Demo,Submitted,2026-12-18 09:00:01,DEMO,Citra Demo
+DEMO|Dimas Demo,Checked,2026-12-18 09:00:00,DEMO,Dimas Demo
+DEMO|Eka Demo,Checked,2026-12-18 09:00:00,DEMO,Eka Demo
+DEMO|Eka Demo,Submitted,2026-12-18 09:00:01,DEMO,Eka Demo
+DEMO|Fajar Demo,Checked,2026-12-18 09:00:00,DEMO,Fajar Demo
+DEMO|Gita Demo,Checked,2026-12-18 09:00:00,DEMO,Gita Demo
+DEMO|Hana Demo,Checked,2026-12-18 09:00:00,DEMO,Hana Demo
+DEMO|Hana Demo,Reminder drafted,2026-12-18 09:00:01,DEMO,Hana Demo

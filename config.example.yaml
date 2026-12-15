@@ -1,0 +1,8 @@
+# Config untuk workbook PDP AIESEC (satu file .xlsx per tim, satu sheet per member).
+source: aiesec
+deadline_text: "Jumat, 18 Desember 2026"
+# Bulan PDP yang sudah jatuh tempo dan harus dicentang "Done?" (Aug..Jan).
+pdp_due_months: [Aug, Sep, Oct, Nov]
+# Isi yang dianggap belum diisi (tidak peka huruf besar/kecil). "nn", "ddd", "gg" adalah
+# contoh jawaban bawaan template AIESEC.
+placeholders: ["-", "n/a", "na", "belum", "tbd", "nn", "ddd", "gg"]

@@ -34,3 +34,10 @@ def test_all_complete_returns_thank_you_without_names():
 
 def test_only_includes_requested_team():
     assert "Andi" not in build_broadcast(REPORT, "EWA", "Jumat")
+
+
+def test_five_smart_items_of_a_quarter_are_collapsed():
+    from pdp_pgs.broadcast import compact_fields
+    full = "; ".join(f"PGS Q3 {x}" for x in ["Specific", "Measurable", "Achievable", "Relevant", "Time-bounded"])
+    assert compact_fields(f"PGS Areas; {full}; PDP Aug") == "PGS Areas; PGS Q3 (SMART); PDP Aug"
+    assert compact_fields("PGS Q4 Specific; PDP Nov") == "PGS Q4 Specific; PDP Nov"
